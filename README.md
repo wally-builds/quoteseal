@@ -57,8 +57,13 @@ npm run window status            # copy the qor1 address to the faucet
 ./scripts/onchain-proof.sh       # register key, seal, verify, open window, deploy, EVM seal
 ```
 
-## Testnet addresses
-See `TESTNET.md` (filled in from the live run).
+## Testnet proof (live, 2026-12-01)
+- Project account `qor102uap0wr77sv254nwpu6zfy2wxq2sgzwxk6p7j` (EVM `0x7aB9d0bDC3F7a0c552b37079a1248A7180a8204E`)
+- Hybrid-signed seal tx `F52965E9ABDEBC67BB08AA089DFA8265C31DCE4F797A5A5319484624A50E2DB5` (`pqc_hybrid_verify` = verified)
+- QuoteSeal contract `0xe261843CeEe2466BCaC0F5e0D33De7C1A44Acb24`, EVM seal tx `0x89a759fc0f7f9181326bf51af8af4abb5265ebcfd11875f1144d9863259060d5`
+- Demo video (1:49): https://quoteseal.tariffdata.workers.dev/video
+
+Full list in `TESTNET.md`. Try it: open the live app, drop `samples/PI-2026-001.txt` into step 2, paste the seal hash into step 4, press Verify.
 
 ## Credits
 QoreChain kits and templates: `create-qorechain-dapp`, `@qorechain/sdk`, `@qorechain/evm`

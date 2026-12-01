@@ -17,12 +17,12 @@ Registration is complete only when GitHub, X and a QoreX testnet address are all
   - An EVM QuoteSeal registry contract, deployed through a hybrid-opened window, adds an on-contract lookup.
 - **Repo:** https://github.com/wally-builds/quoteseal (public, MIT)
 - **Live demo:** https://quoteseal.tariffdata.workers.dev
-- **Video (≤3 min):** media/quoteseal-demo.mp4 (≈1:49). Upload to YouTube (unlisted is fine) and paste the link.
-- **Featured image:** media/featured.png (1200×630)
+- **Video (≤3 min, 1:49):** https://quoteseal.tariffdata.workers.dev/video (direct MP4: https://quoteseal.tariffdata.workers.dev/demo.mp4)
+- **Featured image:** media/featured.png (1200×630, real screenshot of a live verify)
 - **Testnet addresses:**
-  - QoreX address: the address the browser creates
-  - CLI address: qor102uap0wr77sv254nwpu6zfy2wxq2sgzwxk6p7j
-  - Contract address: from TESTNET.md after deployment
+  - QoreX / project address: qor102uap0wr77sv254nwpu6zfy2wxq2sgzwxk6p7j
+  - EVM address: 0x7aB9d0bDC3F7a0c552b37079a1248A7180a8204E
+  - QuoteSeal contract: 0xe261843CeEe2466BCaC0F5e0D33De7C1A44Acb24
 - **AI-native:** tick it. AI_USAGE.md is in the repo.
 - **Region:** Asia-Pacific (China)
 - After saving, press **Check again**.

@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-fb1cd42fb9fc6a8265365d55caeb6a9d1fe49156",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.23.0"
+  },
+  "userSourceNameMap": {
+    "contracts/QuoteSeal.sol": "project/contracts/QuoteSeal.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/QuoteSeal.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\n/// @title QuoteSeal\n/// @notice Seals the SHA-256 fingerprint of a trade document (quotation, proforma\n///         invoice, inspection report) on QoreChain. On QoreChain an EVM account can\n///         only send this call inside an authorisation window that was opened with a\n///         hybrid secp256k1 + ML-DSA-87 signature, so a stolen classical key alone\n///         cannot forge a seal.\ncontract QuoteSeal {\n    struct Seal {\n        address sealer;\n        uint64 sealedAt;\n        string ref;\n    }\n\n    mapping(bytes32 => Seal) private seals;\n    mapping(address => uint256) public sealCount;\n\n    event Sealed(bytes32 indexed docHash, address indexed sealer, string ref, uint64 sealedAt);\n\n    error AlreadySealed(bytes32 docHash, address sealer);\n    error EmptyHash();\n    error RefTooLong();\n\n    function seal(bytes32 docHash, string calldata ref) external {\n        if (docHash == bytes32(0)) revert EmptyHash();\n        if (bytes(ref).length > 64) revert RefTooLong();\n        Seal storage s = seals[docHash];\n        if (s.sealer != address(0)) revert AlreadySealed(docHash, s.sealer);\n        uint64 nowTs = uint64(block.timestamp);\n        seals[docHash] = Seal(msg.sender, nowTs, ref);\n        sealCount[msg.sender] += 1;\n        emit Sealed(docHash, msg.sender, ref, nowTs);\n    }\n\n    /// @return sealer zero address when the document was never sealed\n    function verify(bytes32 docHash) external view returns (address sealer, uint64 sealedAt, string memory ref) {\n        Seal storage s = seals[docHash];\n        return (s.sealer, s.sealedAt, s.ref);\n    }\n}\n"
+      }
+    }
+  }
+}
