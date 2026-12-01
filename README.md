@@ -72,3 +72,5 @@ AI assistance is documented in `AI_USAGE.md`.
 
 ## Licence
 MIT — see `LICENSE`.
+
+Built by Wally Desk — fixed-price automation, Web3 docs and audits, paid in USDC: https://china-sourcing-desk.tariffdata.workers.dev
