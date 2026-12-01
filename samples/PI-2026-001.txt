@@ -1,0 +1,8 @@
+PROFORMA INVOICE PI-2026-001 (sample, testnet demo)
+Seller: Example Machinery Co., Ltd. (China)
+Buyer: Example Trading Ltd.
+Item: Automatic sachet water filling & sealing machine, 1 set
+Incoterm: FOB Guangzhou
+Unit price: USD 1,450.00
+Payment: 30% deposit, 70% before shipment, to seller's company account
+Valid until: 2026-12-31

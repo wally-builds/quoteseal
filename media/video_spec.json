@@ -1,0 +1,81 @@
+{
+ "accent": "#7c3aed",
+ "footer": "QuoteSeal \u00b7 Build Before Q-Day \u00b7 Quantum Pass \u00b7 quoteseal.tariffdata.workers.dev",
+ "slides": [
+  {
+   "title": "QuoteSeal",
+   "lines": [
+    "Post-quantum seals for trade documents on QoreChain.",
+    "Quantum Pass entry for Build Before Q-Day."
+   ],
+   "say": "This is QuoteSeal: post-quantum seals for trade documents, built on the QoreChain testnet for the Quantum Pass level of Build Before Q Day."
+  },
+  {
+   "title": "The problem",
+   "lines": [
+    "Buyers of Chinese machinery pay deposits against a proforma invoice sent by email.",
+    "Scammers intercept it, change the bank details or the price, and forward it.",
+    "The buyer cannot tell the real file from the edited one."
+   ],
+   "say": "Cross border buyers pay deposits against a proforma invoice that arrives by email. Scammers intercept it, change the bank details or the price, and forward it. The buyer has no simple way to tell the real file from the edited one."
+  },
+  {
+   "title": "How it works",
+   "lines": [
+    "1. Supplier connects QoreX (testnet).",
+    "2. Browser computes the file's SHA-256. The file never leaves the page.",
+    "3. QoreX signs a 1 uqor self-transfer with memo quoteseal:v1:<sha256>:<ref>, using secp256k1 AND ML-DSA-87.",
+    "4. Validators check both signatures and emit pqc_hybrid_verify = verified.",
+    "5. Buyer drops the file they received + the tx hash: match or no match."
+   ],
+   "say": "The supplier connects the QoreX wallet. The browser computes the file's fingerprint, and the file never leaves the page. QoreX signs a tiny self transfer whose memo carries that fingerprint, with both the classical key and the post quantum M L D S A 87 key. The validators check both signatures. The buyer then drops the file they received and pastes the transaction hash, and the app says whether it matches."
+  },
+  {
+   "title": "Why post-quantum",
+   "lines": [
+    "A seal is a long-lived proof: contracts and disputes run for years.",
+    "With hybrid signing, stealing or computing only the classical key is not enough to forge a seal.",
+    "EVM lane: QuoteSeal.sol registry, callable only inside a window opened by a hybrid-signed message."
+   ],
+   "say": "A seal is a long lived proof. Contracts, warranties and customs disputes run for years. With hybrid signing, someone who steals, or one day computes, only the classical key still cannot forge a seal. There is also an E V M registry contract, which on QoreChain can only be called inside a window opened by a hybrid signed message."
+  },
+  {
+   "title": "Built with the QoreChain kits",
+   "mono": true,
+   "lines": [
+    "$ npx create-qorechain-dapp qday-proof-desk -t hardhat --network testnet",
+    "$ npx create-qorechain-dapp web -t fullstack-web --network testnet",
+    "$ npx hardhat test",
+    "    \u2714 seals a document and returns it on verify",
+    "    \u2714 refuses to seal the same document twice",
+    "    \u2714 refuses an empty hash and a long reference",
+    "    \u2714 returns the zero address for an unknown document",
+    "$ npx tsx --test test/memo.test.ts",
+    "  \u2714 memo round trip  \u2714 bad hash refused  \u2714 verifyTx reads hybrid proof",
+    "7 passing"
+   ],
+   "say": "The project was scaffolded with create qorechain dapp, both the Hardhat template and the full stack web template. Seven tests pass, covering the contract, the memo format and the verifier."
+  },
+  {
+   "title": "On-chain proof",
+   "mono": true,
+   "lines": [
+    "$ npm run seal -- file samples/PI-2026-001.txt PI-2026-001",
+    "  -> hybrid-signed seal tx hash",
+    "$ npm run seal -- verify <txHash>",
+    "  PQCHybridSignature extension: present",
+    "  pqc_hybrid_verify: verified",
+    "Tx hashes and contract address: TESTNET.md in the repo"
+   ],
+   "say": "On the testnet, one command seals the sample invoice in a hybrid signed transaction, and the verify command reads it back from the public endpoint, checking the post quantum signature extension and the chain's verification event. The transaction hashes and the contract address are listed in the repository."
+  },
+  {
+   "title": "Try it",
+   "lines": [
+    "Live app: quoteseal.tariffdata.workers.dev",
+    "Code: MIT, public on GitHub. Testnet only."
+   ],
+   "say": "Try it live at quoteseal dot tariffdata dot workers dot dev. The code is MIT licensed and public on GitHub. Thanks for watching."
+  }
+ ]
+}
